@@ -16,6 +16,7 @@ import com.twilio.oai.resource.ResourceMap;
 
 import com.twilio.oai.template.IApiActionTemplate;
 import com.twilio.oai.template.JavaApiActionTemplate;
+import com.twilio.oai.common.OneOfVariantMerger;
 import io.swagger.v3.oas.models.OpenAPI;
 import org.openapitools.codegen.*;
 import org.openapitools.codegen.languages.JavaClientCodegen;
@@ -55,6 +56,12 @@ public class TwilioJavaGenerator extends JavaClientCodegen {
     public void processOpts() {
         super.processOpts();
         twilioCodegen.processOpts();
+    }
+
+    @Override
+    public void preprocessOpenAPI(final OpenAPI openAPI) {
+        super.preprocessOpenAPI(openAPI);
+        OneOfVariantMerger.merge(openAPI);
     }
 
     @Override

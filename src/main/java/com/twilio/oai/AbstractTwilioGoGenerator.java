@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Stream;
 
+import com.twilio.oai.common.OneOfVariantMerger;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.PathItem;
@@ -60,6 +61,12 @@ public abstract class AbstractTwilioGoGenerator extends GoClientCodegen {
         }
 
         return super.createMapping(key, value);
+    }
+
+    @Override
+    public void preprocessOpenAPI(final OpenAPI openAPI) {
+        super.preprocessOpenAPI(openAPI);
+        OneOfVariantMerger.merge(openAPI);
     }
 
     @Override

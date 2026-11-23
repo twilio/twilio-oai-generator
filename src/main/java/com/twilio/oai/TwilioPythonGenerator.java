@@ -20,6 +20,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.twilio.oai.common.OneOfVariantMerger;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.PathItem;
 import org.openapitools.codegen.CodegenModel;
@@ -69,6 +70,12 @@ public class TwilioPythonGenerator extends PythonClientCodegen {
         );
 
         staticReservedWords.forEach((key, value) -> reservedWordsMappings().put(key, value));
+    }
+
+    @Override
+    public void preprocessOpenAPI(final OpenAPI openAPI) {
+        super.preprocessOpenAPI(openAPI);
+        OneOfVariantMerger.merge(openAPI);
     }
 
     @Override

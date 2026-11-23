@@ -14,6 +14,7 @@ import com.twilio.oai.java.format.JavaUpdateDefaultMapping;
 import com.twilio.oai.resolver.java.JavaCaseResolver;
 import com.twilio.oai.resource.ResourceMap;
 import com.twilio.oai.templating.mustache.ReplaceHyphenLambda;
+import com.twilio.oai.common.OneOfVariantMerger;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Schema;
 import org.openapitools.codegen.CodegenOperation;
@@ -64,6 +65,12 @@ public class TwilioJavaGeneratorModern extends JavaClientCodegen {
     }
 
     // Run once per spec
+    @Override
+    public void preprocessOpenAPI(final OpenAPI openAPI) {
+        super.preprocessOpenAPI(openAPI);
+        OneOfVariantMerger.merge(openAPI);
+    }
+
     @Override
     public void processOpenAPI(final OpenAPI openAPI) {
         String apiStdVersion = null;

@@ -16,6 +16,7 @@ import com.twilio.oai.resolver.ruby.RubyPropertyResolver;
 import com.twilio.oai.resource.IResourceTree;
 import com.twilio.oai.resource.ResourceMap;
 import com.twilio.oai.template.RubyApiActionTemplate;
+import com.twilio.oai.common.OneOfVariantMerger;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.PathItem;
 import java.util.LinkedHashMap;
@@ -45,6 +46,12 @@ public class TwilioRubyGenerator extends RubyClientCodegen {
     public TwilioRubyGenerator() {
         super();
         twilioCodegen = new TwilioCodegenAdapter(this, getName());
+    }
+
+    @Override
+    public void preprocessOpenAPI(final OpenAPI openAPI) {
+        super.preprocessOpenAPI(openAPI);
+        OneOfVariantMerger.merge(openAPI);
     }
 
     @Override
