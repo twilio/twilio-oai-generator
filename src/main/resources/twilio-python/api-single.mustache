@@ -37,7 +37,7 @@ class {{apiName}}List(ListResource):
         {{#if listPathParams}}
         # Path Solution
         self._solution = { {{#listPathParams}}'{{paramName}}': serialize.validate_path_param({{paramName}}), {{/listPathParams}} }{{/if}}
-        {{#listPath}}self._uri = '{{listPath}}'{{#if listPathParams}}.format(**self._solution){{/if}}{{/listPath}}
+        {{#listPath}}self._uri = '{{listPath}}'{{#if listPathParams}}.format(**serialize.encode_path_params(self._solution)){{/if}}{{/listPath}}
         {{#dependents}}{{^instanceDependent}}
         self._{{mountName}}: Optional[{{resourceName}}List] = None{{/instanceDependent}}{{/dependents}}
         {{#listPath}}{{>listOperations}}{{/listPath}}
@@ -88,7 +88,7 @@ class {{apiName}}List(ListResource):
         {{#if listPathParams}}
         # Path Solution
         self._solution = { {{#listPathParams}}'{{paramName}}': serialize.validate_path_param({{paramName}}), {{/listPathParams}} }{{/if}}
-        {{#listPath}}self._uri = '{{listPath}}'{{#if listPathParams}}.format(**self._solution){{/if}}{{/listPath}}
+        {{#listPath}}self._uri = '{{listPath}}'{{#if listPathParams}}.format(**serialize.encode_path_params(self._solution)){{/if}}{{/listPath}}
         {{#dependents}}{{^instanceDependent}}
         self._{{mountName}}: Optional[{{resourceName}}List] = None{{/instanceDependent}}{{/dependents}}
         {{#listPath}}{{>listOperations}}{{/listPath}}

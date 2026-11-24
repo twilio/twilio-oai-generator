@@ -333,7 +333,8 @@ public class PhpApiResourceBuilder extends ApiResourceBuilder {
     }
 
     private String replaceBraces(String path) {
-        path = path.replace("{", "' . \\rawurlencode($");
+        // Values::encodePathParam rejects empty, '.', '..' and '/' (path-parameter injection), then rawurlencodes.
+        path = path.replace("{", "' . \\Twilio\\Values::encodePathParam($");
         return path.replace("}", ")\n" + TAB_WHITESPACES + TAB_WHITESPACES + ".'");
     }
 

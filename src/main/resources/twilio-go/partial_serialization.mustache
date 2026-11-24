@@ -6,17 +6,23 @@ if params != nil && params.PathAccountSid != nil {
 } else {
     pathAccountSid = c.requestHandler.Client.AccountSid()
 }
-if _, err := client.ValidatePathParam(pathAccountSid); err != nil {
-    {{#returnType}}return nil, err{{/returnType}}{{^returnType}}return err{{/returnType}}
+{
+    escapedAccountSid, err := client.ValidatePathParam(pathAccountSid)
+    if err != nil {
+        {{#returnType}}return nil, err{{/returnType}}{{^returnType}}return err{{/returnType}}
+    }
+    path = strings.Replace(path, "{"+"AccountSid"+"}", escapedAccountSid, -1)
 }
-path = strings.Replace(path, "{"+"AccountSid"+"}", pathAccountSid, -1)
 {{/vendorExtensions.x-is-account-sid}}
 {{/queryParams}}
 {{#pathParams}}
-    if _, err := client.ValidatePathParam({{^isString}}fmt.Sprint({{/isString}}{{paramName}}{{^isString}}){{/isString}}); err != nil {
-        {{#returnType}}return nil, err{{/returnType}}{{^returnType}}return err{{/returnType}}
+    {
+        escaped, err := client.ValidatePathParam({{^isString}}fmt.Sprint({{/isString}}{{paramName}}{{^isString}}){{/isString}})
+        if err != nil {
+            {{#returnType}}return nil, err{{/returnType}}{{^returnType}}return err{{/returnType}}
+        }
+        path = strings.Replace(path, "{"+"{{baseName}}"+"}", escaped, -1)
     }
-    path = strings.Replace(path, "{"+"{{baseName}}"+"}", {{^isString}}fmt.Sprint({{/isString}}{{paramName}}{{^isString}}){{/isString}}, -1)
 {{/pathParams}}
 
     data := url.Values{}

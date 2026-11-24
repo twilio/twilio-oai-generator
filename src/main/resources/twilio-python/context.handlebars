@@ -15,7 +15,7 @@ class {{apiName}}Context(InstanceContext):
         self._solution = { {{#instancePathParams}}
             '{{paramName}}': serialize.validate_path_param({{paramName}}),{{/instancePathParams}}
         }{{/if}}
-        self._uri = '{{instancePath}}'{{#if instancePathParams}}.format(**self._solution){{/if}}
+        self._uri = '{{instancePath}}'{{#if instancePathParams}}.format(**serialize.encode_path_params(self._solution)){{/if}}
         {{#dependents}}{{#instanceDependent}}
         self._{{mountName}}: Optional[{{listName}}] = None{{/instanceDependent}}{{/dependents}}
     {{#operations}}{{#vendorExtensions.x-is-context-operation}}

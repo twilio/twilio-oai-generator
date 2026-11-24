@@ -165,14 +165,10 @@ public class RubyApiResourceBuilder extends FluentApiResourceBuilder {
     }
 
     private void updatePaths() {
-        boolean isPhoneNumberParams = instancePathParams.stream().anyMatch(param -> Objects.equals(param.dataFormat, "phone-number"));
-        if (listPath != null) listPath = listPath.replace("${", "#{@solution[:").replace("}", "]}");
-        if (instancePath != null) {
-            if (isPhoneNumberParams)
-                instancePath = instancePath.replace("${", "#{CGI.escape(@solution[:").replace("}", "]).gsub(\"+\", \"%20\")}");
-            else
-                instancePath = instancePath.replace("${", "#{@solution[:").replace("}", "]}");
-        }
+        // Percent-encode every path parameter so it stays a single path segment
+        // (values are validated by Twilio::Values.validate_path_param when stored in @solution).
+        if (listPath != null) listPath = listPath.replace("${", "#{Twilio::Values.encode_path_param(@solution[:").replace("}", "])}");
+        if (instancePath != null) instancePath = instancePath.replace("${", "#{Twilio::Values.encode_path_param(@solution[:").replace("}", "])}");
     }
 
     private void createContextParamsList(List<CodegenOperation> opList) {
