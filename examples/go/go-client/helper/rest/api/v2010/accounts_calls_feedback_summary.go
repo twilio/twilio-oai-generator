@@ -61,14 +61,20 @@ func (c *ApiService) UpdateCallFeedbackSummary(Sid string, params *UpdateCallFee
 	} else {
 		pathAccountSid = c.requestHandler.Client.AccountSid()
 	}
-	if _, err := client.ValidatePathParam(pathAccountSid); err != nil {
-		return nil, err
+	{
+		escapedAccountSid, err := client.ValidatePathParam(pathAccountSid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"AccountSid"+"}", escapedAccountSid, -1)
 	}
-	path = strings.Replace(path, "{"+"AccountSid"+"}", pathAccountSid, -1)
-	if _, err := client.ValidatePathParam(Sid); err != nil {
-		return nil, err
+	{
+		escaped, err := client.ValidatePathParam(Sid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"Sid"+"}", escaped, -1)
 	}
-	path = strings.Replace(path, "{"+"Sid"+"}", Sid, -1)
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -109,14 +115,20 @@ func (c *ApiService) UpdateCallFeedbackSummaryWithMetadata(Sid string, params *U
 	} else {
 		pathAccountSid = c.requestHandler.Client.AccountSid()
 	}
-	if _, err := client.ValidatePathParam(pathAccountSid); err != nil {
-		return nil, err
+	{
+		escapedAccountSid, err := client.ValidatePathParam(pathAccountSid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"AccountSid"+"}", escapedAccountSid, -1)
 	}
-	path = strings.Replace(path, "{"+"AccountSid"+"}", pathAccountSid, -1)
-	if _, err := client.ValidatePathParam(Sid); err != nil {
-		return nil, err
+	{
+		escaped, err := client.ValidatePathParam(Sid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"Sid"+"}", escaped, -1)
 	}
-	path = strings.Replace(path, "{"+"Sid"+"}", Sid, -1)
 
 	data := url.Values{}
 	headers := map[string]interface{}{

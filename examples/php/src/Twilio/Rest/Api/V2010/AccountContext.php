@@ -54,7 +54,7 @@ class AccountContext extends InstanceContext
             $sid,
         ];
 
-        $this->uri = '/Accounts/' . \rawurlencode($sid)
+        $this->uri = '/Accounts/' . \Twilio\Values::encodePathParam($sid)
         .'.json';
     }
 

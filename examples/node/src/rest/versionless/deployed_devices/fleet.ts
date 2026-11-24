@@ -118,7 +118,7 @@ export class FleetContextImpl implements FleetContext {
     }
 
     this._solution = { sid,  };
-    this._uri = `/Fleets/${sid}`;
+    this._uri = `/Fleets/${encodeURIComponent(sid)}`;
   }
 
   fetch(params?: FleetContextFetchOptions | ((error: Error | null, item?: FleetInstance) => any),callback?: (error: Error | null, item?: FleetInstance) => any): Promise<FleetInstance> {

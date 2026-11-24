@@ -47,7 +47,7 @@ class OperatorResultContext extends InstanceContext
             $operatorResultId,
         ];
 
-        $this->uri = '/OperatorResults/' . \rawurlencode($operatorResultId)
+        $this->uri = '/OperatorResults/' . \Twilio\Values::encodePathParam($operatorResultId)
         .'';
     }
 

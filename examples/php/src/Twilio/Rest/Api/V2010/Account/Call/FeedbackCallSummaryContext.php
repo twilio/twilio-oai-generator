@@ -51,8 +51,8 @@ class FeedbackCallSummaryContext extends InstanceContext
             $sid,
         ];
 
-        $this->uri = '/Accounts/' . \rawurlencode($accountSid)
-        .'/Calls/Feedback/Summary/' . \rawurlencode($sid)
+        $this->uri = '/Accounts/' . \Twilio\Values::encodePathParam($accountSid)
+        .'/Calls/Feedback/Summary/' . \Twilio\Values::encodePathParam($sid)
         .'.json';
     }
 

@@ -235,7 +235,7 @@ class FeedbackCallSummaryContext(InstanceContext):
             "sid": serialize.validate_path_param(sid),
         }
         self._uri = "/Accounts/{account_sid}/Calls/Feedback/Summary/{sid}.json".format(
-            **self._solution
+            **serialize.encode_path_params(self._solution)
         )
 
     def _update(

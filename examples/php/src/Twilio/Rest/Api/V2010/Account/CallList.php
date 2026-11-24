@@ -53,7 +53,7 @@ class CallList extends ListResource
             $accountSid,
         
         ];
-        $this->uri = '/Accounts/' . \rawurlencode($accountSid)
+        $this->uri = '/Accounts/' . \Twilio\Values::encodePathParam($accountSid)
         .'/Calls.json';
     }
 

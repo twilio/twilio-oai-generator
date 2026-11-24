@@ -46,7 +46,7 @@ class FleetContext extends InstanceContext
             $sid,
         ];
 
-        $this->uri = '/Fleets/' . \rawurlencode($sid)
+        $this->uri = '/Fleets/' . \Twilio\Values::encodePathParam($sid)
         .'';
     }
 

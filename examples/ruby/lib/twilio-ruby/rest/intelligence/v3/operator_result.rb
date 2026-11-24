@@ -166,8 +166,8 @@ module Twilio
             super(apiV1Version)
 
             # Path Solution
-            @solution = { operator_result_id: Twilio::Values.validate_path_param(operator_result_id), }
-            @uri = "/OperatorResults/#{@solution[:operator_result_id]}"
+            @solution = { operator_result_id: Twilio::Values.validate_path_param(operator_result_id),  }
+            @uri = "/OperatorResults/#{Twilio::Values.encode_path_param(@solution[:operator_result_id])}"
           end
 
           ##

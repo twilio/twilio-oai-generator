@@ -67,10 +67,13 @@ func (c *ApiService) CreateCall(params *CreateCallParams) (*TestResponseObject, 
 	} else {
 		pathAccountSid = c.requestHandler.Client.AccountSid()
 	}
-	if _, err := client.ValidatePathParam(pathAccountSid); err != nil {
-		return nil, err
+	{
+		escapedAccountSid, err := client.ValidatePathParam(pathAccountSid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"AccountSid"+"}", escapedAccountSid, -1)
 	}
-	path = strings.Replace(path, "{"+"AccountSid"+"}", pathAccountSid, -1)
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -118,10 +121,13 @@ func (c *ApiService) CreateCallWithMetadata(params *CreateCallParams) (*metadata
 	} else {
 		pathAccountSid = c.requestHandler.Client.AccountSid()
 	}
-	if _, err := client.ValidatePathParam(pathAccountSid); err != nil {
-		return nil, err
+	{
+		escapedAccountSid, err := client.ValidatePathParam(pathAccountSid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"AccountSid"+"}", escapedAccountSid, -1)
 	}
-	path = strings.Replace(path, "{"+"AccountSid"+"}", pathAccountSid, -1)
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -185,14 +191,20 @@ func (c *ApiService) DeleteCall(TestInteger int, params *DeleteCallParams) error
 	} else {
 		pathAccountSid = c.requestHandler.Client.AccountSid()
 	}
-	if _, err := client.ValidatePathParam(pathAccountSid); err != nil {
-		return err
+	{
+		escapedAccountSid, err := client.ValidatePathParam(pathAccountSid)
+		if err != nil {
+			return err
+		}
+		path = strings.Replace(path, "{"+"AccountSid"+"}", escapedAccountSid, -1)
 	}
-	path = strings.Replace(path, "{"+"AccountSid"+"}", pathAccountSid, -1)
-	if _, err := client.ValidatePathParam(fmt.Sprint(TestInteger)); err != nil {
-		return err
+	{
+		escaped, err := client.ValidatePathParam(fmt.Sprint(TestInteger))
+		if err != nil {
+			return err
+		}
+		path = strings.Replace(path, "{"+"TestInteger"+"}", escaped, -1)
 	}
-	path = strings.Replace(path, "{"+"TestInteger"+"}", fmt.Sprint(TestInteger), -1)
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -218,14 +230,20 @@ func (c *ApiService) DeleteCallWithMetadata(TestInteger int, params *DeleteCallP
 	} else {
 		pathAccountSid = c.requestHandler.Client.AccountSid()
 	}
-	if _, err := client.ValidatePathParam(pathAccountSid); err != nil {
-		return nil, err
+	{
+		escapedAccountSid, err := client.ValidatePathParam(pathAccountSid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"AccountSid"+"}", escapedAccountSid, -1)
 	}
-	path = strings.Replace(path, "{"+"AccountSid"+"}", pathAccountSid, -1)
-	if _, err := client.ValidatePathParam(fmt.Sprint(TestInteger)); err != nil {
-		return nil, err
+	{
+		escaped, err := client.ValidatePathParam(fmt.Sprint(TestInteger))
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"TestInteger"+"}", escaped, -1)
 	}
-	path = strings.Replace(path, "{"+"TestInteger"+"}", fmt.Sprint(TestInteger), -1)
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -267,14 +285,20 @@ func (c *ApiService) FetchCall(TestInteger int, params *FetchCallParams) (*TestR
 	} else {
 		pathAccountSid = c.requestHandler.Client.AccountSid()
 	}
-	if _, err := client.ValidatePathParam(pathAccountSid); err != nil {
-		return nil, err
+	{
+		escapedAccountSid, err := client.ValidatePathParam(pathAccountSid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"AccountSid"+"}", escapedAccountSid, -1)
 	}
-	path = strings.Replace(path, "{"+"AccountSid"+"}", pathAccountSid, -1)
-	if _, err := client.ValidatePathParam(fmt.Sprint(TestInteger)); err != nil {
-		return nil, err
+	{
+		escaped, err := client.ValidatePathParam(fmt.Sprint(TestInteger))
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"TestInteger"+"}", escaped, -1)
 	}
-	path = strings.Replace(path, "{"+"TestInteger"+"}", fmt.Sprint(TestInteger), -1)
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -305,14 +329,20 @@ func (c *ApiService) FetchCallWithMetadata(TestInteger int, params *FetchCallPar
 	} else {
 		pathAccountSid = c.requestHandler.Client.AccountSid()
 	}
-	if _, err := client.ValidatePathParam(pathAccountSid); err != nil {
-		return nil, err
+	{
+		escapedAccountSid, err := client.ValidatePathParam(pathAccountSid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"AccountSid"+"}", escapedAccountSid, -1)
 	}
-	path = strings.Replace(path, "{"+"AccountSid"+"}", pathAccountSid, -1)
-	if _, err := client.ValidatePathParam(fmt.Sprint(TestInteger)); err != nil {
-		return nil, err
+	{
+		escaped, err := client.ValidatePathParam(fmt.Sprint(TestInteger))
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"TestInteger"+"}", escaped, -1)
 	}
-	path = strings.Replace(path, "{"+"TestInteger"+"}", fmt.Sprint(TestInteger), -1)
 
 	data := url.Values{}
 	headers := map[string]interface{}{

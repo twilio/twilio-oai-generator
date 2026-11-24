@@ -129,7 +129,7 @@ export class OperatorResultContextImpl implements OperatorResultContext {
     }
 
     this._solution = { operatorResultId,  };
-    this._uri = `/OperatorResults/${operatorResultId}`;
+    this._uri = `/OperatorResults/${encodeURIComponent(operatorResultId)}`;
   }
 
   fetch(callback?: (error: Error | null, item?: OperatorResultInstance) => any): Promise<OperatorResultInstance> {

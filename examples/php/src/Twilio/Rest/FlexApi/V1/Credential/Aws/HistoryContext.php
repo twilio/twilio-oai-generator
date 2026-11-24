@@ -47,7 +47,7 @@ class HistoryContext extends InstanceContext
             $sid,
         ];
 
-        $this->uri = '/Credentials/AWS/' . \rawurlencode($sid)
+        $this->uri = '/Credentials/AWS/' . \Twilio\Values::encodePathParam($sid)
         .'/History';
     }
 

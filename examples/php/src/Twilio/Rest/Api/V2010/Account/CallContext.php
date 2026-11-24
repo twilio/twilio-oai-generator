@@ -53,8 +53,8 @@ class CallContext extends InstanceContext
             $testInteger,
         ];
 
-        $this->uri = '/Accounts/' . \rawurlencode($accountSid)
-        .'/Calls/' . \rawurlencode($testInteger)
+        $this->uri = '/Accounts/' . \Twilio\Values::encodePathParam($accountSid)
+        .'/Calls/' . \Twilio\Values::encodePathParam($testInteger)
         .'.json';
     }
 

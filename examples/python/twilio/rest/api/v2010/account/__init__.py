@@ -297,7 +297,9 @@ class AccountContext(InstanceContext):
         self._solution = {
             "sid": serialize.validate_path_param(sid),
         }
-        self._uri = "/Accounts/{sid}.json".format(**self._solution)
+        self._uri = "/Accounts/{sid}.json".format(
+            **serialize.encode_path_params(self._solution)
+        )
 
         self._calls: Optional[CallList] = None
 

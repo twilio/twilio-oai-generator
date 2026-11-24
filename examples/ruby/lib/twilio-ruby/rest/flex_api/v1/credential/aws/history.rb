@@ -47,7 +47,7 @@ module Twilio
 
                 # Path Solution
                 @solution = { sid: Twilio::Values.validate_path_param(sid), }
-                @uri = "/Credentials/AWS/#{@solution[:sid]}/History"
+                @uri = "/Credentials/AWS/#{Twilio::Values.encode_path_param(@solution[:sid])}/History"
               end
 
               ##

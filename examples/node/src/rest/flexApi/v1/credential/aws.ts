@@ -220,7 +220,7 @@ export class AwsContextImpl implements AwsContext {
     }
 
     this._solution = { sid,  };
-    this._uri = `/Credentials/AWS/${sid}`;
+    this._uri = `/Credentials/AWS/${encodeURIComponent(sid)}`;
   }
 
   get history(): HistoryListInstance {

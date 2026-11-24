@@ -150,7 +150,9 @@ class FleetContext(InstanceContext):
         self._solution = {
             "sid": serialize.validate_path_param(sid),
         }
-        self._uri = "/Fleets/{sid}".format(**self._solution)
+        self._uri = "/Fleets/{sid}".format(
+            **serialize.encode_path_params(self._solution)
+        )
 
     def _fetch(self, page_token: Union[str, object] = values.unset) -> tuple:
         """

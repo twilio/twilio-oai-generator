@@ -97,7 +97,7 @@ export class FeedbackCallSummaryContextImpl implements FeedbackCallSummaryContex
     }
 
     this._solution = { accountSid, sid,  };
-    this._uri = `/Accounts/${accountSid}/Calls/Feedback/Summary/${sid}.json`;
+    this._uri = `/Accounts/${encodeURIComponent(accountSid)}/Calls/Feedback/Summary/${encodeURIComponent(sid)}.json`;
   }
 
   update(params: FeedbackCallSummaryContextUpdateOptions,callback?: (error: Error | null, item?: FeedbackCallSummaryInstance) => any): Promise<FeedbackCallSummaryInstance> {

@@ -118,7 +118,7 @@ export class CallContextImpl implements CallContext {
     }
 
     this._solution = { accountSid, testInteger,  };
-    this._uri = `/Accounts/${accountSid}/Calls/${testInteger}.json`;
+    this._uri = `/Accounts/${encodeURIComponent(accountSid)}/Calls/${encodeURIComponent(testInteger)}.json`;
   }
 
   remove(callback?: (error: Error | null, item?: boolean) => any): Promise<boolean> {
@@ -441,7 +441,7 @@ export function CallListInstance(version: V2010, accountSid: string): CallListIn
 
   instance._version = version;
   instance._solution = { accountSid,  };
-  instance._uri = `/Accounts/${accountSid}/Calls.json`;
+  instance._uri = `/Accounts/${encodeURIComponent(accountSid)}/Calls.json`;
 
   Object.defineProperty(instance, "feedbackCallSummary", {
     get: function feedbackCallSummary() {

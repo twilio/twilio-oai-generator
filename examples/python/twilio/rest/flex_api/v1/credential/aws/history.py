@@ -142,7 +142,9 @@ class HistoryContext(InstanceContext):
         self._solution = {
             "sid": serialize.validate_path_param(sid),
         }
-        self._uri = "/Credentials/AWS/{sid}/History".format(**self._solution)
+        self._uri = "/Credentials/AWS/{sid}/History".format(
+            **serialize.encode_path_params(self._solution)
+        )
 
     def _fetch(
         self, add_ons_data: Union[Dict[str, object], object] = values.unset

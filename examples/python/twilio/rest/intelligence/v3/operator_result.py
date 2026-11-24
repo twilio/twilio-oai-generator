@@ -135,7 +135,9 @@ class OperatorResultContext(InstanceContext):
         self._solution = {
             "operator_result_id": serialize.validate_path_param(operator_result_id),
         }
-        self._uri = "/OperatorResults/{operator_result_id}".format(**self._solution)
+        self._uri = "/OperatorResults/{operator_result_id}".format(
+            **serialize.encode_path_params(self._solution)
+        )
 
     def _fetch(self) -> tuple:
         """

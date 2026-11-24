@@ -116,7 +116,9 @@ class CallContext(InstanceContext):
         self._solution = {
             "sid": serialize.validate_path_param(sid),
         }
-        self._uri = "/Voice/{sid}".format(**self._solution)
+        self._uri = "/Voice/{sid}".format(
+            **serialize.encode_path_params(self._solution)
+        )
 
     def _update(self) -> tuple:
         """

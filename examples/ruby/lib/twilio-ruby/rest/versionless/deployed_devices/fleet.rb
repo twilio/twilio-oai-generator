@@ -92,7 +92,7 @@ module Twilio
 
             # Path Solution
             @solution = { sid: Twilio::Values.validate_path_param(sid), }
-            @uri = "/Fleets/#{@solution[:sid]}"
+            @uri = "/Fleets/#{Twilio::Values.encode_path_param(@solution[:sid])}"
           end
 
           ##

@@ -90,7 +90,7 @@ export class HistoryContextImpl implements HistoryContext {
     }
 
     this._solution = { sid,  };
-    this._uri = `/Credentials/AWS/${sid}/History`;
+    this._uri = `/Credentials/AWS/${encodeURIComponent(sid)}/History`;
   }
 
   fetch(params?: HistoryContextFetchOptions | ((error: Error | null, item?: HistoryInstance) => any),callback?: (error: Error | null, item?: HistoryInstance) => any): Promise<HistoryInstance> {

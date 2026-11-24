@@ -65,7 +65,7 @@ export class CallContextImpl implements CallContext {
     }
 
     this._solution = { sid,  };
-    this._uri = `/Voice/${sid}`;
+    this._uri = `/Voice/${encodeURIComponent(sid)}`;
   }
 
   update(callback?: (error: Error | null, item?: CallInstance) => any): Promise<CallInstance> {

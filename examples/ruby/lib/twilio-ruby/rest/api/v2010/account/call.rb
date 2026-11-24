@@ -27,7 +27,7 @@ module Twilio
 
               # Path Solution
               @solution = { account_sid: Twilio::Values.validate_path_param(account_sid) }
-              @uri = "/Accounts/#{@solution[:account_sid]}/Calls.json"
+              @uri = "/Accounts/#{Twilio::Values.encode_path_param(@solution[:account_sid])}/Calls.json"
               # Components
               @feedback_call_summary = nil
             end
@@ -128,8 +128,9 @@ module Twilio
               super(version)
 
               # Path Solution
-              @solution = { account_sid: Twilio::Values.validate_path_param(account_sid), test_integer: Twilio::Values.validate_path_param(test_integer), }
-              @uri = "/Accounts/#{@solution[:account_sid]}/Calls/#{@solution[:test_integer]}.json"
+              @solution = { account_sid: Twilio::Values.validate_path_param(account_sid),
+                            test_integer: Twilio::Values.validate_path_param(test_integer), }
+              @uri = "/Accounts/#{Twilio::Values.encode_path_param(@solution[:account_sid])}/Calls/#{Twilio::Values.encode_path_param(@solution[:test_integer])}.json"
 
               # Dependents
               @feedback_call_summary = nil
