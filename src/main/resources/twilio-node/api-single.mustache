@@ -9,7 +9,7 @@ import Response from "{{apiVersionPath}}/../../http/response";
 import {{apiVersionClass}} from "{{apiVersionPath}}/{{apiVersionClass}}";
 const deserialize = require("{{apiVersionPath}}/../../base/deserialize");
 const serialize = require("{{apiVersionPath}}/../../base/serialize");
-import { isValidPathParam } from "{{apiVersionPath}}/../../base/utility";
+import { isValidPathParam, encodePathParam } from "{{apiVersionPath}}/../../base/utility";
 import { ApiResponse } from "{{apiVersionPath}}/../../base/ApiResponse";
 {{#dependents}}
 import { {{importName}} } from "./{{apiFilename}}/{{filename}}";
