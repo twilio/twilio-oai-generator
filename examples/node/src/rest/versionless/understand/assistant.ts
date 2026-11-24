@@ -20,7 +20,7 @@ import Response from "../../../http/response";
 import Understand from "../Understand";
 const deserialize = require("../../../base/deserialize");
 const serialize = require("../../../base/serialize");
-import { isValidPathParam } from "../../../base/utility";
+import { isValidPathParam, encodePathParam } from "../../../base/utility";
 import { ApiResponse } from "../../../base/ApiResponse";
 
 

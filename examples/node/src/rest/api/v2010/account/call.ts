@@ -17,7 +17,7 @@ import { inspect, InspectOptions } from "util";
 import V2010 from "../../V2010";
 const deserialize = require("../../../../base/deserialize");
 const serialize = require("../../../../base/serialize");
-import { isValidPathParam } from "../../../../base/utility";
+import { isValidPathParam, encodePathParam } from "../../../../base/utility";
 import { ApiResponse } from "../../../../base/ApiResponse";
 import { FeedbackCallSummaryListInstance } from "./call/feedbackCallSummary";
 import { PhoneNumberCapabilities } from "../../../../interfaces";
@@ -118,7 +118,7 @@ export class CallContextImpl implements CallContext {
     }
 
     this._solution = { accountSid, testInteger,  };
-    this._uri = `/Accounts/${encodeURIComponent(accountSid)}/Calls/${encodeURIComponent(testInteger)}.json`;
+    this._uri = `/Accounts/${encodePathParam(accountSid)}/Calls/${encodePathParam(testInteger)}.json`;
   }
 
   remove(callback?: (error: Error | null, item?: boolean) => any): Promise<boolean> {
@@ -441,7 +441,7 @@ export function CallListInstance(version: V2010, accountSid: string): CallListIn
 
   instance._version = version;
   instance._solution = { accountSid,  };
-  instance._uri = `/Accounts/${encodeURIComponent(accountSid)}/Calls.json`;
+  instance._uri = `/Accounts/${encodePathParam(accountSid)}/Calls.json`;
 
   Object.defineProperty(instance, "feedbackCallSummary", {
     get: function feedbackCallSummary() {

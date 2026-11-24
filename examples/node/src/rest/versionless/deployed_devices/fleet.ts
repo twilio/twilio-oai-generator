@@ -17,7 +17,7 @@ import { inspect, InspectOptions } from "util";
 import DeployedDevices from "../DeployedDevices";
 const deserialize = require("../../../base/deserialize");
 const serialize = require("../../../base/serialize");
-import { isValidPathParam } from "../../../base/utility";
+import { isValidPathParam, encodePathParam } from "../../../base/utility";
 import { ApiResponse } from "../../../base/ApiResponse";
 
 
@@ -118,7 +118,7 @@ export class FleetContextImpl implements FleetContext {
     }
 
     this._solution = { sid,  };
-    this._uri = `/Fleets/${encodeURIComponent(sid)}`;
+    this._uri = `/Fleets/${encodePathParam(sid)}`;
   }
 
   fetch(params?: FleetContextFetchOptions | ((error: Error | null, item?: FleetInstance) => any),callback?: (error: Error | null, item?: FleetInstance) => any): Promise<FleetInstance> {

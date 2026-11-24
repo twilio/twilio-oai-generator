@@ -20,7 +20,7 @@ import Response from "../../../http/response";
 import V2010 from "../V2010";
 const deserialize = require("../../../base/deserialize");
 const serialize = require("../../../base/serialize");
-import { isValidPathParam } from "../../../base/utility";
+import { isValidPathParam, encodePathParam } from "../../../base/utility";
 import { ApiResponse } from "../../../base/ApiResponse";
 import { CallListInstance } from "./account/call";
 import { PhoneNumberCapabilities } from "../../../interfaces";
@@ -213,7 +213,7 @@ export class AccountContextImpl implements AccountContext {
     }
 
     this._solution = { sid,  };
-    this._uri = `/Accounts/${encodeURIComponent(sid)}.json`;
+    this._uri = `/Accounts/${encodePathParam(sid)}.json`;
   }
 
   get calls(): CallListInstance {

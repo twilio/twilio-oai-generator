@@ -19,7 +19,7 @@ import Response from "../../../http/response";
 import V3 from "../V3";
 const deserialize = require("../../../base/deserialize");
 const serialize = require("../../../base/serialize");
-import { isValidPathParam } from "../../../base/utility";
+import { isValidPathParam, encodePathParam } from "../../../base/utility";
 import { ApiResponse } from "../../../base/ApiResponse";
 
 
@@ -129,7 +129,7 @@ export class OperatorResultContextImpl implements OperatorResultContext {
     }
 
     this._solution = { operatorResultId,  };
-    this._uri = `/OperatorResults/${encodeURIComponent(operatorResultId)}`;
+    this._uri = `/OperatorResults/${encodePathParam(operatorResultId)}`;
   }
 
   fetch(callback?: (error: Error | null, item?: OperatorResultInstance) => any): Promise<OperatorResultInstance> {

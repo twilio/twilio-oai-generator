@@ -17,7 +17,7 @@ import { inspect, InspectOptions } from "util";
 import V1 from "../V1";
 const deserialize = require("../../../base/deserialize");
 const serialize = require("../../../base/serialize");
-import { isValidPathParam } from "../../../base/utility";
+import { isValidPathParam, encodePathParam } from "../../../base/utility";
 import { ApiResponse } from "../../../base/ApiResponse";
 
 
@@ -65,7 +65,7 @@ export class CallContextImpl implements CallContext {
     }
 
     this._solution = { sid,  };
-    this._uri = `/Voice/${encodeURIComponent(sid)}`;
+    this._uri = `/Voice/${encodePathParam(sid)}`;
   }
 
   update(callback?: (error: Error | null, item?: CallInstance) => any): Promise<CallInstance> {
