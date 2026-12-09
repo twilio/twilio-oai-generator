@@ -27,7 +27,7 @@ module Twilio
                 super(version)
 
                 # Path Solution
-                @solution = { sid: sid }
+                @solution = { sid: Twilio::Values.validate_path_param(sid) }
               end
 
               # Provide a user friendly representation
@@ -46,8 +46,8 @@ module Twilio
                 super(version)
 
                 # Path Solution
-                @solution = { sid: sid, }
-                @uri = "/Credentials/AWS/#{@solution[:sid]}/History"
+                @solution = { sid: Twilio::Values.validate_path_param(sid), }
+                @uri = "/Credentials/AWS/#{Twilio::Values.encode_path_param(@solution[:sid])}/History"
               end
 
               ##

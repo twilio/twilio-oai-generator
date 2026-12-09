@@ -352,7 +352,13 @@ func (c *ApiService) CreateCredentialAwsWithMetadata(params *CreateCredentialAws
 
 func (c *ApiService) DeleteCredentialAws(Sid string) error {
 	path := "/v1/Credentials/AWS/{Sid}"
-	path = strings.Replace(path, "{"+"Sid"+"}", Sid, -1)
+	{
+		escaped, err := client.ValidatePathParam(Sid)
+		if err != nil {
+			return err
+		}
+		path = strings.Replace(path, "{"+"Sid"+"}", escaped, -1)
+	}
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -372,7 +378,13 @@ func (c *ApiService) DeleteCredentialAws(Sid string) error {
 // DeleteCredentialAwsWithMetadata returns response with metadata like status code and response headers
 func (c *ApiService) DeleteCredentialAwsWithMetadata(Sid string) (*metadata.ResourceMetadata[bool], error) {
 	path := "/v1/Credentials/AWS/{Sid}"
-	path = strings.Replace(path, "{"+"Sid"+"}", Sid, -1)
+	{
+		escaped, err := client.ValidatePathParam(Sid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"Sid"+"}", escaped, -1)
+	}
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -397,7 +409,13 @@ func (c *ApiService) DeleteCredentialAwsWithMetadata(Sid string) (*metadata.Reso
 
 func (c *ApiService) FetchCredentialAws(Sid string) (*TestResponseObject, error) {
 	path := "/v1/Credentials/AWS/{Sid}"
-	path = strings.Replace(path, "{"+"Sid"+"}", Sid, -1)
+	{
+		escaped, err := client.ValidatePathParam(Sid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"Sid"+"}", escaped, -1)
+	}
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -422,7 +440,13 @@ func (c *ApiService) FetchCredentialAws(Sid string) (*TestResponseObject, error)
 // FetchCredentialAwsWithMetadata returns response with metadata like status code and response headers
 func (c *ApiService) FetchCredentialAwsWithMetadata(Sid string) (*metadata.ResourceMetadata[TestResponseObject], error) {
 	path := "/v1/Credentials/AWS/{Sid}"
-	path = strings.Replace(path, "{"+"Sid"+"}", Sid, -1)
+	{
+		escaped, err := client.ValidatePathParam(Sid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"Sid"+"}", escaped, -1)
+	}
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -700,7 +724,13 @@ func (params *PatchCredentialAwsParams) SetTestBoolean(TestBoolean bool) *PatchC
 
 func (c *ApiService) PatchCredentialAws(Sid string, params *PatchCredentialAwsParams) (*TestResponseObject, error) {
 	path := "/v1/Credentials/AWS/{Sid}"
-	path = strings.Replace(path, "{"+"Sid"+"}", Sid, -1)
+	{
+		escaped, err := client.ValidatePathParam(Sid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"Sid"+"}", escaped, -1)
+	}
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -732,7 +762,13 @@ func (c *ApiService) PatchCredentialAws(Sid string, params *PatchCredentialAwsPa
 // PatchCredentialAwsWithMetadata returns response with metadata like status code and response headers
 func (c *ApiService) PatchCredentialAwsWithMetadata(Sid string, params *PatchCredentialAwsParams) (*metadata.ResourceMetadata[TestResponseObject], error) {
 	path := "/v1/Credentials/AWS/{Sid}"
-	path = strings.Replace(path, "{"+"Sid"+"}", Sid, -1)
+	{
+		escaped, err := client.ValidatePathParam(Sid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"Sid"+"}", escaped, -1)
+	}
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -786,7 +822,13 @@ func (params *UpdateCredentialAwsParams) SetTestBoolean(TestBoolean bool) *Updat
 
 func (c *ApiService) UpdateCredentialAws(Sid string, params *UpdateCredentialAwsParams) (*TestResponseObject, error) {
 	path := "/v1/Credentials/AWS/{Sid}"
-	path = strings.Replace(path, "{"+"Sid"+"}", Sid, -1)
+	{
+		escaped, err := client.ValidatePathParam(Sid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"Sid"+"}", escaped, -1)
+	}
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -818,7 +860,13 @@ func (c *ApiService) UpdateCredentialAws(Sid string, params *UpdateCredentialAws
 // UpdateCredentialAwsWithMetadata returns response with metadata like status code and response headers
 func (c *ApiService) UpdateCredentialAwsWithMetadata(Sid string, params *UpdateCredentialAwsParams) (*metadata.ResourceMetadata[TestResponseObject], error) {
 	path := "/v1/Credentials/AWS/{Sid}"
-	path = strings.Replace(path, "{"+"Sid"+"}", Sid, -1)
+	{
+		escaped, err := client.ValidatePathParam(Sid)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"Sid"+"}", escaped, -1)
+	}
 
 	data := url.Values{}
 	headers := map[string]interface{}{

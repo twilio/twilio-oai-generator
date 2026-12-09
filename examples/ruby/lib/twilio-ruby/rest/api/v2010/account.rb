@@ -267,8 +267,8 @@ module Twilio
             super(version)
 
             # Path Solution
-            @solution = { sid: sid, }
-            @uri = "/Accounts/#{@solution[:sid]}.json"
+            @solution = { sid: Twilio::Values.validate_path_param(sid), }
+            @uri = "/Accounts/#{Twilio::Values.encode_path_param(@solution[:sid])}.json"
 
             # Dependents
             @calls = nil

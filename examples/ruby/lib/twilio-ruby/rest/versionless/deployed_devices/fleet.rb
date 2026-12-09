@@ -91,8 +91,8 @@ module Twilio
             super(version)
 
             # Path Solution
-            @solution = { sid: sid, }
-            @uri = "/Fleets/#{@solution[:sid]}"
+            @solution = { sid: Twilio::Values.validate_path_param(sid), }
+            @uri = "/Fleets/#{Twilio::Values.encode_path_param(@solution[:sid])}"
           end
 
           ##

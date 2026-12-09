@@ -17,7 +17,7 @@ import { inspect, InspectOptions } from "util";
 import V2 from "../V2";
 const deserialize = require("../../../base/deserialize");
 const serialize = require("../../../base/serialize");
-import { isValidPathParam } from "../../../base/utility";
+import { isValidPathParam, encodePathParam } from "../../../base/utility";
 import { ApiResponse } from "../../../base/ApiResponse";
 
 

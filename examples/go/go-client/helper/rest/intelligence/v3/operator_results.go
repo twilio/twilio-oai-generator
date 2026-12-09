@@ -26,7 +26,13 @@ import (
 
 func (c *ApiService) FetchOperatorResult(OperatorResultId string) (*OperatorResultsResponseV1, error) {
 	path := "/v3/OperatorResults/{OperatorResultId}"
-	path = strings.Replace(path, "{"+"OperatorResultId"+"}", OperatorResultId, -1)
+	{
+		escaped, err := client.ValidatePathParam(OperatorResultId)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"OperatorResultId"+"}", escaped, -1)
+	}
 
 	data := url.Values{}
 	headers := map[string]interface{}{
@@ -51,7 +57,13 @@ func (c *ApiService) FetchOperatorResult(OperatorResultId string) (*OperatorResu
 // FetchOperatorResultWithMetadata returns response with metadata like status code and response headers
 func (c *ApiService) FetchOperatorResultWithMetadata(OperatorResultId string) (*metadata.ResourceMetadata[OperatorResultsResponseV1], error) {
 	path := "/v3/OperatorResults/{OperatorResultId}"
-	path = strings.Replace(path, "{"+"OperatorResultId"+"}", OperatorResultId, -1)
+	{
+		escaped, err := client.ValidatePathParam(OperatorResultId)
+		if err != nil {
+			return nil, err
+		}
+		path = strings.Replace(path, "{"+"OperatorResultId"+"}", escaped, -1)
+	}
 
 	data := url.Values{}
 	headers := map[string]interface{}{

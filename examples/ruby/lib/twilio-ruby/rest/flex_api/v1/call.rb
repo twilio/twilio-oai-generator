@@ -44,8 +44,8 @@ module Twilio
             super(version)
 
             # Path Solution
-            @solution = { sid: sid, }
-            @uri = "/Voice/#{@solution[:sid]}"
+            @solution = { sid: Twilio::Values.validate_path_param(sid), }
+            @uri = "/Voice/#{Twilio::Values.encode_path_param(@solution[:sid])}"
           end
 
           ##

@@ -20,7 +20,7 @@ import Response from "../../../../http/response";
 import V1 from "../../V1";
 const deserialize = require("../../../../base/deserialize");
 const serialize = require("../../../../base/serialize");
-import { isValidPathParam } from "../../../../base/utility";
+import { isValidPathParam, encodePathParam } from "../../../../base/utility";
 import { ApiResponse } from "../../../../base/ApiResponse";
 import { HistoryListInstance } from "./aws/history";
 
@@ -220,7 +220,7 @@ export class AwsContextImpl implements AwsContext {
     }
 
     this._solution = { sid,  };
-    this._uri = `/Credentials/AWS/${sid}`;
+    this._uri = `/Credentials/AWS/${encodePathParam(sid)}`;
   }
 
   get history(): HistoryListInstance {

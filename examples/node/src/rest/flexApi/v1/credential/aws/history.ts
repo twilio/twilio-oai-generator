@@ -17,7 +17,7 @@ import { inspect, InspectOptions } from "util";
 import V1 from "../../../V1";
 const deserialize = require("../../../../../base/deserialize");
 const serialize = require("../../../../../base/serialize");
-import { isValidPathParam } from "../../../../../base/utility";
+import { isValidPathParam, encodePathParam } from "../../../../../base/utility";
 import { ApiResponse } from "../../../../../base/ApiResponse";
 
 
@@ -90,7 +90,7 @@ export class HistoryContextImpl implements HistoryContext {
     }
 
     this._solution = { sid,  };
-    this._uri = `/Credentials/AWS/${sid}/History`;
+    this._uri = `/Credentials/AWS/${encodePathParam(sid)}/History`;
   }
 
   fetch(params?: HistoryContextFetchOptions | ((error: Error | null, item?: HistoryInstance) => any),callback?: (error: Error | null, item?: HistoryInstance) => any): Promise<HistoryInstance> {

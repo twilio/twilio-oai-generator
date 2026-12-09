@@ -17,7 +17,7 @@ import { inspect, InspectOptions } from "util";
 import V2010 from "../../../V2010";
 const deserialize = require("../../../../../base/deserialize");
 const serialize = require("../../../../../base/serialize");
-import { isValidPathParam } from "../../../../../base/utility";
+import { isValidPathParam, encodePathParam } from "../../../../../base/utility";
 import { ApiResponse } from "../../../../../base/ApiResponse";
 import { PhoneNumberCapabilities } from "../../../../../interfaces";
 
@@ -97,7 +97,7 @@ export class FeedbackCallSummaryContextImpl implements FeedbackCallSummaryContex
     }
 
     this._solution = { accountSid, sid,  };
-    this._uri = `/Accounts/${accountSid}/Calls/Feedback/Summary/${sid}.json`;
+    this._uri = `/Accounts/${encodePathParam(accountSid)}/Calls/Feedback/Summary/${encodePathParam(sid)}.json`;
   }
 
   update(params: FeedbackCallSummaryContextUpdateOptions,callback?: (error: Error | null, item?: FeedbackCallSummaryInstance) => any): Promise<FeedbackCallSummaryInstance> {

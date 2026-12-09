@@ -46,6 +46,12 @@ public class NodeApiResourceBuilder extends FluentApiResourceBuilder {
     public ApiResourceBuilder updateOperations(final Resolver<CodegenParameter> codegenParameterIResolver) {
         super.updateOperations(codegenParameterIResolver);
 
+        // Percent-encode every path parameter so it stays a single path segment
+        // (values are validated with isValidPathParam before the URI is built;
+        // encodePathParam encodes every reserved character, per the Twilio API standard).
+        if (instancePath != null) instancePath = instancePath.replaceAll("\\$\\{(\\w+)}", "\\${encodePathParam($1)}");
+        if (listPath != null) listPath = listPath.replaceAll("\\$\\{(\\w+)}", "\\${encodePathParam($1)}");
+
         final String apiName = getApiName();
         final String resourceName = apiName + "Instance";
         final boolean isApiV1 = ResourceCacheContext.get() != null && ResourceCacheContext.get().isV1();

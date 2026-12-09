@@ -45,7 +45,7 @@ class CallContext extends InstanceContext
             $sid,
         ];
 
-        $this->uri = '/Voice/' . \rawurlencode($sid)
+        $this->uri = '/Voice/' . \Twilio\Values::encodePathParam($sid)
         .'';
     }
 
