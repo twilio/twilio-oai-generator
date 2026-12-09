@@ -17,6 +17,7 @@ import com.twilio.oai.resolver.php.*;
 import com.twilio.oai.resource.ResourceMap;
 import com.twilio.oai.template.PhpApiActionTemplate;
 import com.twilio.oai.templating.mustache.TitleCamelCaseLambda;
+import com.twilio.oai.common.OneOfVariantMerger;
 import io.swagger.v3.oas.models.OpenAPI;
 import org.openapitools.codegen.CodegenModel;
 import org.openapitools.codegen.CodegenOperation;
@@ -74,6 +75,12 @@ public class TwilioPhpGenerator extends PhpClientCodegen {
     public void processOpts() {
         super.processOpts();
         twilioCodegen.processOpts();
+    }
+
+    @Override
+    public void preprocessOpenAPI(final OpenAPI openAPI) {
+        super.preprocessOpenAPI(openAPI);
+        OneOfVariantMerger.merge(openAPI);
     }
 
     @Override

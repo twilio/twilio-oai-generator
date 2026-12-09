@@ -22,6 +22,7 @@ import com.twilio.oai.resolver.csharp.OperationStore;
 import com.twilio.oai.resource.ResourceMap;
 import com.twilio.oai.template.CsharpApiActionTemplate;
 import com.twilio.oai.template.IApiActionTemplate;
+import com.twilio.oai.common.OneOfVariantMerger;
 import io.swagger.v3.oas.models.OpenAPI;
 import lombok.extern.slf4j.Slf4j;
 import org.openapitools.codegen.CodegenModel;
@@ -105,6 +106,12 @@ public class TwilioCsharpGenerator extends CSharpClientCodegen {
         twilioCodegen.processOpts();
         filesMetadataFilename = "";
         versionMetadataFilename = "";
+    }
+
+    @Override
+    public void preprocessOpenAPI(final OpenAPI openAPI) {
+        super.preprocessOpenAPI(openAPI);
+        OneOfVariantMerger.merge(openAPI);
     }
 
     @Override
