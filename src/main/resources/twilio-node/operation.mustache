@@ -71,7 +71,12 @@
     const instance = this;
     {{/vendorExtensions.x-is-context-operation}}
     let operationVersion = {{#vendorExtensions.x-is-context-operation}}instance._version{{/vendorExtensions.x-is-context-operation}}{{#vendorExtensions.x-is-list-operation}}version{{/vendorExtensions.x-is-list-operation}},
+    {{#vendorExtensions.x-bodyless-post}}
+        operationPromise = operationVersion.createWithoutResponseBody({ uri: instance._uri, method: "{{httpMethod}}"{{#hasParams}}, data{{/hasParams}}, headers }).then(response => response.body);
+    {{/vendorExtensions.x-bodyless-post}}
+    {{^vendorExtensions.x-bodyless-post}}
         operationPromise = operationVersion.{{#vendorExtensions.x-delete-returns-model}}fetch{{/vendorExtensions.x-delete-returns-model}}{{^vendorExtensions.x-delete-returns-model}}{{#vendorExtensions.x-is-read-operation}}{{#isApiV1}}{{^vendorExtensions.x-supports-pagination}}fetch{{/vendorExtensions.x-supports-pagination}}{{#vendorExtensions.x-supports-pagination}}{{vendorExtensions.x-name-lower}}{{/vendorExtensions.x-supports-pagination}}{{/isApiV1}}{{^isApiV1}}{{vendorExtensions.x-name-lower}}{{/isApiV1}}{{/vendorExtensions.x-is-read-operation}}{{^vendorExtensions.x-is-read-operation}}{{vendorExtensions.x-name-lower}}{{/vendorExtensions.x-is-read-operation}}{{/vendorExtensions.x-delete-returns-model}}({ uri: instance._uri, method: "{{httpMethod}}"{{#hasParams}}, {{^isBodyAllowed}}params: {{/isBodyAllowed}}data{{/hasParams}}, headers});
+    {{/vendorExtensions.x-bodyless-post}}
     {{^vendorExtensions.x-is-read-operation}}{{#vendorExtensions.x-delete-returns-model}}
     operationPromise = operationPromise.then(payload => new {{instanceName}}(operationVersion, payload{{#vendorExtensions.x-is-context-operation}}{{#instancePathParams}}, instance._solution.{{paramName}}{{/instancePathParams}}{{/vendorExtensions.x-is-context-operation}}{{#vendorExtensions.x-is-list-operation}}{{#listPathParams}}, instance._solution.{{paramName}}{{/listPathParams}}{{/vendorExtensions.x-is-list-operation}}));
     {{/vendorExtensions.x-delete-returns-model}}{{^vendorExtensions.x-is-delete-operation}}
