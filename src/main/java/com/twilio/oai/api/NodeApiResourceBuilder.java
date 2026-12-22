@@ -16,11 +16,13 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.openapitools.codegen.CodegenModel;
 import org.openapitools.codegen.CodegenOperation;
 import org.openapitools.codegen.CodegenParameter;
 import org.openapitools.codegen.CodegenProperty;
+import org.openapitools.codegen.CodegenResponse;
 
 import static com.twilio.oai.common.ApplicationConstants.HTTP_METHOD;
 import static com.twilio.oai.common.ApplicationConstants.STRING;
@@ -94,12 +96,10 @@ public class NodeApiResourceBuilder extends FluentApiResourceBuilder {
                     co.returnType = apiName + "Page";
                 }
             } else {
-                // Check if operation has a 2xx response with a body schema.
-                // APIs like intelligence/v3 CreateRuleExecution return 202 with no body —
-                // generating a reference to a non-existent Instance class would cause TS errors.
-                boolean hasResponseBody = co.responses != null && co.responses.stream()
-                    .anyMatch(response -> response.dataType != null && response.code != null
-                        && response.code.startsWith("2"));
+                // Bodyless operations such as CreateRuleExecution (202) have no Instance.
+                boolean hasResponseBody = co.responses != null && (isFetch(co)
+                        ? responseModelFor(co, isApiV1).isPresent()
+                        : co.responses.stream().anyMatch(response -> response.is2xx && response.dataType != null));
                 if (hasResponseBody) {
                     co.returnType = resourceName;
                 } else {
@@ -120,20 +120,38 @@ public class NodeApiResourceBuilder extends FluentApiResourceBuilder {
         return this;
     }
 
+    /** Only a single-resource GET uses the Node SDK's fetch response contract. */
+    private boolean isFetch(CodegenOperation operation) {
+        return "get".equals(operation.httpMethod)
+                && Boolean.TRUE.equals(operation.vendorExtensions.get("x-is-fetch-operation"));
+    }
+
+    /**
+     * Version.fetch and fetchWithResponseInfo also accept 3xx JSON bodies, e.g.
+     * Messaging Deactivations. Prefer any declared 2xx contract (including an
+     * empty one) and never use an error schema to construct a fetched instance.
+     */
+    private Optional<CodegenModel> responseModelFor(CodegenOperation operation, boolean isApiV1) {
+        Stream<CodegenResponse> responses = operation.responses.stream();
+        if (isFetch(operation)) {
+            boolean hasSuccess = operation.responses.stream().anyMatch(response -> response.is2xx);
+            responses = responses.filter(response -> hasSuccess ? response.is2xx : response.is3xx);
+        } else if (isApiV1) {
+            responses = responses.filter(response -> response.is2xx);
+        }
+        return responses.map(response -> response.dataType)
+                .filter(Objects::nonNull)
+                .flatMap(name -> getModel(name, operation).stream())
+                .findFirst();
+    }
+
     public ApiResourceBuilder updateResponseModel(Resolver<CodegenProperty> codegenPropertyResolver, NodeCodegenModelResolver codegenModelResolver) {
         final String resourceName = getApiName();
         final boolean isApiV1 = ResourceCacheContext.get() != null && ResourceCacheContext.get().isV1();
 
         final List<CodegenModel> allResponseModels = codegenOperationList
                 .stream()
-                .flatMap(co -> co.responses
-                        .stream()
-                        .filter(response -> !isApiV1 || (response.code != null && response.code.startsWith("2")))
-                        .map(response -> response.dataType)
-                        .filter(Objects::nonNull)
-                        .flatMap(modelName -> getModel(modelName, co).stream())
-                        .findFirst()
-                        .stream())
+                .flatMap(co -> responseModelFor(co, isApiV1).stream())
                 .collect(Collectors.toList());
 
         // Track all distinct response models for V1 APIs

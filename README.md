@@ -92,6 +92,17 @@ To run the unit tests or integration tests locally you need complete the followi
 4. In `examples/go/go-client/helper/rest/api/v2010/api_test.go` TestMain function change `testClient.BaseURL = "http://prism_twilio:4010"` to `testClient.BaseURL = "http://localhost:4010"`.
 5. Run the tests locally in your terminal with the command `go test ./... -v` while inside `examples/go`.
 
+## Testing Node fetch responses
+
+Run `mvn test -Dtest=NodeFetchResponseTest` to check response selection.
+For a GET fetch, a declared 2xx response takes precedence, including an empty
+response. If there is no 2xx response, the generator can use a modeled 3xx
+body, as in Messaging Deactivations and Bulk Exports.
+
+Run `make test-docker LANGUAGES=node` to exercise the 307 Call fixture with
+both `fetch()` and `fetchWithHttpInfo()`. The client reads the JSON response
+and leaves the redirect target untouched.
+
 ## Generating twilio-go
 
 To generate [`twilio-go`](https://github.com/twilio/twilio-go) from [`twilio-oai`](https://github.com/twilio/twilio-oai)
