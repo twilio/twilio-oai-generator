@@ -15,8 +15,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import com.fasterxml.jackson.databind.node.TextNode;
+import org.openapitools.codegen.CodegenDiscriminator;
 import org.openapitools.codegen.CodegenModel;
 import org.openapitools.codegen.CodegenOperation;
 import org.openapitools.codegen.CodegenParameter;
@@ -195,6 +198,9 @@ public class NodeApiResourceBuilder extends FluentApiResourceBuilder {
 
             // Add nested models from responseModel
             responseModel.getVars().forEach(variable -> {
+                if (distinctResponseModels.size() == 1 && resolveDiscriminatedObject(variable)) {
+                    return;
+                }
                 addModel(modelTree, variable.complexType, variable.dataType);
 
                 super.updateDataType(variable.complexType, variable.dataType, (dataTypeWithEnum, dataType) -> {
@@ -227,6 +233,71 @@ public class NodeApiResourceBuilder extends FluentApiResourceBuilder {
         return this;
     }
 
+    /**
+     * A flattened oneOf retains just one type for a shared field. Recover the mapped
+     * models when that field mixes structured objects with a free-form dictionary.
+     * Ordinary fields, arrays and incomplete mappings keep their existing handling.
+     */
+    private boolean resolveDiscriminatedObject(CodegenProperty field) {
+        CodegenDiscriminator discriminator = responseModel.discriminator;
+        if (discriminator == null || responseModel.oneOf.isEmpty() || discriminator.getMapping() == null
+                || (!field.isModel && !field.isFreeFormObject)) {
+            return false;
+        }
+
+        Map<String, String> constructors = new TreeMap<>();
+        Set<String> covered = new HashSet<>();
+        boolean open = false;
+        for (CodegenDiscriminator.MappedModel mapping : discriminator.getMappedModels()) {
+            if (!discriminator.getMapping().containsKey(mapping.getMappingName())
+                    || !responseModel.oneOf.contains(mapping.getModelName())) {
+                continue;
+            }
+            CodegenModel variant = getModel(mapping.getModelName());
+            if (variant == null) {
+                return false;
+            }
+            CodegenProperty member = variant.vars.stream()
+                    .filter(v -> field.baseName.equals(v.baseName)).findFirst().orElse(null);
+            if (member == null) {
+                return false;
+            }
+            if (member.isFreeFormObject) {
+                open = true;
+            } else if (member.isModel && !member.isContainer && getModel(member.dataType) != null) {
+                constructors.put(mapping.getMappingName(), member.dataType);
+            } else {
+                return false;
+            }
+            covered.add(mapping.getModelName());
+        }
+        if (!open || constructors.isEmpty() || !covered.containsAll(responseModel.oneOf)) {
+            return false;
+        }
+
+        List<Map<String, String>> cases = new ArrayList<>();
+        constructors.forEach((key, type) -> {
+            addModel(modelTree, type, type);
+            cases.add(Map.of("value", TextNode.valueOf(key).toString(), "type", getModelName(type)));
+        });
+        // The flattened description also belongs to just one of the variants.
+        field.description = "Check `" + discriminator.getPropertyName() + "` before reading format-specific fields.";
+        field.baseType = constructors.values().stream().distinct().map(this::getModelName)
+                .collect(Collectors.joining(" | ")) + " | Record<string, unknown>";
+        field.vendorExtensions.put("x-object-variants", Map.of(
+                "discriminator", discriminator.getPropertyBaseName(), "cases", cases));
+
+        // Preserve the published extraction type for existing twilio-node callers.
+        if ("OperatorResultsResponseV1".equals(responseModel.classname) && "result".equals(field.baseName)
+                && constructors.containsKey("EXTRACTION")) {
+            String extraction = constructors.get("EXTRACTION");
+            // Put the index signature on the class itself so existing instances can
+            // still be assigned to result, as well as read from it.
+            modelTree.get(extraction).vendorExtensions.put("x-open-result", true);
+            field.vendorExtensions.put("x-instance-type", getModelName(extraction));
+        }
+        return true;
+    }
 
     @Override
     public ApiResourceBuilder updateModel(Resolver<CodegenModel> codegenModelResolver) {
