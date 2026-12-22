@@ -78,18 +78,18 @@ export interface CallContext {
    *
    * @param callback - Callback to handle processed record
    *
-   * @returns Resolves to processed void
+   * @returns Resolves to processed CallInstance
    */
-  fetch(callback?: (error: Error | null, item?: void) => any): Promise<void>
+  fetch(callback?: (error: Error | null, item?: CallInstance) => any): Promise<CallInstance>
 
   /**
    * Fetch a CallInstance and return HTTP info
    *
    * @param callback - Callback to handle processed record
    *
-   * @returns Resolves to processed void with HTTP metadata
+   * @returns Resolves to processed CallInstance with HTTP metadata
    */
-  fetchWithHttpInfo(callback?: (error: Error | null, item?: ApiResponse<void>) => any): Promise<ApiResponse<void>>
+  fetchWithHttpInfo(callback?: (error: Error | null, item?: ApiResponse<CallInstance>) => any): Promise<ApiResponse<CallInstance>>
 
   /**
    * Provide a user-friendly representation
@@ -152,7 +152,7 @@ export class CallContextImpl implements CallContext {
 
   }
 
-  fetch(callback?: (error: Error | null, item?: void) => any): Promise<void> {
+  fetch(callback?: (error: Error | null, item?: CallInstance) => any): Promise<CallInstance> {
       const headers: any = {};
     headers["Accept"] = "application/json"
 
@@ -160,6 +160,7 @@ export class CallContextImpl implements CallContext {
     let operationVersion = instance._version,
         operationPromise = operationVersion.fetch({ uri: instance._uri, method: "get", headers});
     
+    operationPromise = operationPromise.then(payload => new CallInstance(operationVersion, payload, instance._solution.accountSid, instance._solution.testInteger));
     
 
     operationPromise = instance._version.setPromiseCallback(operationPromise,callback);
@@ -168,16 +169,16 @@ export class CallContextImpl implements CallContext {
 
   }
 
-  fetchWithHttpInfo(callback?: (error: Error | null, item?: ApiResponse<void>) => any): Promise<ApiResponse<void>> {
+  fetchWithHttpInfo(callback?: (error: Error | null, item?: ApiResponse<CallInstance>) => any): Promise<ApiResponse<CallInstance>> {
       const headers: any = {};
     headers["Accept"] = "application/json"
 
     const instance = this;
     let operationVersion = instance._version;
-    // No response body — fire-and-forget operation
-    let operationPromise = operationVersion.fetchWithResponseInfo({ uri: instance._uri, method: "get", headers}).then((response) : ApiResponse<void> => ({
+    // CREATE, FETCH, UPDATE operations
+    let operationPromise = operationVersion.fetchWithResponseInfo<CallResource>({ uri: instance._uri, method: "get", headers}).then((response) : ApiResponse<CallInstance> => ({
       ...response,
-      body: undefined
+      body: new CallInstance(operationVersion, response.body, instance._solution.accountSid, instance._solution.testInteger)
     }));
 
     operationPromise = instance._version.setPromiseCallback(operationPromise,callback);
@@ -324,9 +325,9 @@ export class CallInstance {
    *
    * @param callback - Callback to handle processed record
    *
-   * @returns Resolves to processed void
+   * @returns Resolves to processed CallInstance
    */
-  fetch(callback?: (error: Error | null, item?: void) => any): Promise<void>
+  fetch(callback?: (error: Error | null, item?: CallInstance) => any): Promise<CallInstance>
 
     {
     return this._proxy.fetch(callback);
@@ -337,9 +338,9 @@ export class CallInstance {
    *
    * @param callback - Callback to handle processed record
    *
-   * @returns Resolves to processed void with HTTP metadata
+   * @returns Resolves to processed CallInstance with HTTP metadata
    */
-  fetchWithHttpInfo(callback?: (error: Error | null, item?: ApiResponse<void>) => any): Promise<ApiResponse<void>>
+  fetchWithHttpInfo(callback?: (error: Error | null, item?: ApiResponse<CallInstance>) => any): Promise<ApiResponse<CallInstance>>
 
     {
     return this._proxy.fetchWithHttpInfo(callback);
