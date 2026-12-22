@@ -89,11 +89,16 @@
     }));
     {{/vendorExtensions.x-no-response-body}}
     {{#vendorExtensions.x-no-response-body}}
+    {{#vendorExtensions.x-bodyless-post}}
+    let operationPromise = operationVersion.createWithoutResponseBody({ uri: instance._uri, method: "{{httpMethod}}"{{#hasParams}}, data{{/hasParams}}, headers });
+    {{/vendorExtensions.x-bodyless-post}}
+    {{^vendorExtensions.x-bodyless-post}}
     // No response body — fire-and-forget operation
     let operationPromise = operationVersion.{{vendorExtensions.x-name-lower}}WithResponseInfo({ uri: instance._uri, method: "{{httpMethod}}"{{#hasParams}}, {{^isBodyAllowed}}params: {{/isBodyAllowed}}data{{/hasParams}}, headers}).then((response) : ApiResponse<{{returnType}}> => ({
       ...response,
       body: undefined
     }));
+    {{/vendorExtensions.x-bodyless-post}}
     {{/vendorExtensions.x-no-response-body}}
     {{/vendorExtensions.x-is-page-operation}}
     {{/vendorExtensions.x-is-delete-operation}}

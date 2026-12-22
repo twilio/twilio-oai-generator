@@ -105,6 +105,10 @@ public class NodeApiResourceBuilder extends FluentApiResourceBuilder {
                 } else {
                     co.returnType = "void";
                     co.vendorExtensions.put("x-no-response-body", true);
+                    // Keep redirecting GETs on the existing fetch path.
+                    if ("post".equals(co.httpMethod)) {
+                        co.vendorExtensions.put("x-bodyless-post", true);
+                    }
                 }
             }
 
