@@ -23,7 +23,17 @@ import { isValidPathParam } from "../../../base/utility";
 import { ApiResponse } from "../../../base/ApiResponse";
 
 
+export class ClassificationResultResult {
+  "label"?: string;
+
+  constructor(payload) {
+    this.label = payload["label"];
+  }
+}
+
+
 export class ExtractionResultResult {
+  [key: string]: unknown;
   "entities"?: Array<ExtractionResultResultEntities>;
 
   constructor(payload) {
@@ -44,6 +54,15 @@ export class ExtractionResultResultEntities {
 
 
 export type OutputFormat = 'TEXT'|'JSON'|'CLASSIFICATION'|'EXTRACTION';
+
+export class TextResultResult {
+  "text"?: string;
+
+  constructor(payload) {
+    this.text = payload["text"];
+  }
+}
+
 
 
 
@@ -189,7 +208,7 @@ export class OperatorResultContextImpl implements OperatorResultContext {
 interface OperatorResultResource {
   output_format: OutputFormat;
   operator_result_id: string;
-  result: ExtractionResultResult;
+  result: ClassificationResultResult | ExtractionResultResult | TextResultResult | Record<string, unknown>;
 }
 
 export class OperatorResultInstance {
@@ -200,13 +219,30 @@ export class OperatorResultInstance {
     const payload = _payload;
     this.outputFormat = payload.output_format;
     this.operatorResultId = (payload.operator_result_id);
-    this.result = payload.result !== null && payload.result !== undefined ? new ExtractionResultResult(payload.result) : null;
+    let resultValue = payload.result;
+    if (resultValue != null) {
+      switch (payload.output_format) {
+        case "CLASSIFICATION":
+          resultValue = new ClassificationResultResult(resultValue);
+          break;
+        case "EXTRACTION":
+          resultValue = new ExtractionResultResult(resultValue);
+          break;
+        case "TEXT":
+          resultValue = new TextResultResult(resultValue);
+          break;
+      }
+    }
+    this.result = resultValue as typeof this.result;
 
     this._solution = { operatorResultId: operatorResultId,  };
   }
 
   outputFormat: OutputFormat;
   operatorResultId: string;
+  /**
+   * Check `outputFormat` before reading format-specific fields.
+   */
   result: ExtractionResultResult;
 
   private get _proxy(): OperatorResultContext {

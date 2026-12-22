@@ -7,6 +7,9 @@
 {{/description}}
 {{^isEnum}}
 export class {{name}} {{#parent}}extends {{{parent}}} {{/parent}}{
+{{#vendorExtensions.x-open-result}}
+  [key: string]: unknown;
+{{/vendorExtensions.x-open-result}}
 {{#vars}}
 {{#description}}
   /**

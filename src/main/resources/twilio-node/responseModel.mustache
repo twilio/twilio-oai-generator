@@ -45,6 +45,20 @@ export class {{instanceName}} {
   constructor(protected _version: {{apiVersionClass}}, {{#isApiV1}}_payload{{/isApiV1}}{{^isApiV1}}payload{{/isApiV1}}: {{apiName}}Resource{{#instancePathParams}}, {{paramName}}{{^vendorExtensions.x-is-parent-param}}?{{/vendorExtensions.x-is-parent-param}}: {{{dataType}}}{{/instancePathParams}}) {
     {{#isApiV1}}{{^hasMultipleResponseModels}}const payload = _payload;{{/hasMultipleResponseModels}}{{#hasMultipleResponseModels}}const payload: any = _payload;{{/hasMultipleResponseModels}}{{/isApiV1}}
     {{#allResponseVars}}
+    {{#vendorExtensions.x-object-variants}}
+    let {{name}}Value = payload.{{baseName}};
+    if ({{name}}Value != null) {
+      switch (payload.{{discriminator}}) {
+        {{#cases}}
+        case {{{value}}}:
+          {{name}}Value = new {{type}}({{name}}Value);
+          break;
+        {{/cases}}
+      }
+    }
+    this.{{name}} = {{name}}Value{{#vendorExtensions.x-instance-type}} as typeof this.{{name}}{{/vendorExtensions.x-instance-type}};
+    {{/vendorExtensions.x-object-variants}}
+    {{^vendorExtensions.x-object-variants}}
     {{^complexType}}
     this.{{name}} = {{vendorExtensions.x-deserialize}}(payload.{{baseName}});
     {{/complexType}}
@@ -68,6 +82,7 @@ export class {{instanceName}} {
       {{/isModel}}
     {{/isArray}}
     {{/complexType}}
+    {{/vendorExtensions.x-object-variants}}
     {{/allResponseVars}}
 
     {{#instancePath}}
@@ -81,7 +96,7 @@ export class {{instanceName}} {
    * {{{description}}}
    */
   {{/description}}
-  {{name}}{{#hasMultipleResponseModels}}?{{/hasMultipleResponseModels}}: {{{baseType}}};
+  {{name}}{{#hasMultipleResponseModels}}?{{/hasMultipleResponseModels}}: {{#vendorExtensions.x-instance-type}}{{{.}}}{{/vendorExtensions.x-instance-type}}{{^vendorExtensions.x-instance-type}}{{{baseType}}}{{/vendorExtensions.x-instance-type}};
   {{/allResponseVars}}
   {{#instancePath}}
 

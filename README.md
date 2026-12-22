@@ -84,6 +84,20 @@ java -DdebugOperations -cp /path/to/openapi-generator-cli.jar:/path/to/your.jar 
 Will, for example, output the debug info for operations.
 You can use this info in the `api.mustache` file.
 
+## Node response models
+
+For a discriminated `oneOf` with a shared field that mixes object models and a free-form
+dictionary, the Node generator uses the explicit mapping to select a constructor.
+Dictionary values and unknown discriminator values pass through unchanged.
+
+For Intelligence v3 operator results, check `outputFormat` before using `result.entities`.
+The generated client keeps the existing extraction type for compatibility. Use
+`result instanceof TextResultResult` or `result instanceof ClassificationResultResult`
+to narrow the other models in TypeScript. Validate arbitrary JSON keys before use.
+
+Run `mvn test -Dtest=NodeDiscriminatedResponseTest` to check all 24 orderings of
+the Intelligence fixture. The Node example tests exercise a page of mixed results.
+
 ## Local Test Setup for twilio-go
 To run the unit tests or integration tests locally you need complete the following steps:
 1. Install the [prism CLI](https://meta.stoplight.io/docs/prism/docs/getting-started/01-installation.md) to run the integration tests locally.
