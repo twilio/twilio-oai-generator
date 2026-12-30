@@ -17,6 +17,7 @@
 
 namespace Twilio\Rest\Api\V2010\Account\Call;
 
+use GuzzleHttp\Promise\PromiseInterface;
 use Twilio\Exceptions\TwilioException;
 use Twilio\InstanceResource;
 use Twilio\Options;
@@ -115,6 +116,20 @@ class FeedbackCallSummaryInstance extends InstanceResource
     {
 
         return $this->proxy()->update($endDate, $startDate, $options);
+    }
+
+    /**
+     * Update the FeedbackCallSummaryInstance asynchronously
+     *
+     * @param \DateTime $endDate
+     * @param \DateTime $startDate
+     * @param array|Options $options Optional Arguments
+     * @return PromiseInterface Resolves to FeedbackCallSummaryInstance, rejects with TwilioException
+     * @throws TwilioException When the HTTP client does not support asynchronous requests
+     */
+    public function updateAsync(\DateTime $endDate, \DateTime $startDate, array $options = []): PromiseInterface
+    {
+        return $this->proxy()->updateAsync($endDate, $startDate, $options);
     }
 
     /**

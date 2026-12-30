@@ -34,6 +34,16 @@
      */
     private function _{{#lambda.camelcase}}{{vendorExtensions.x-name}}{{/lambda.camelcase}}({{>operationParams}}): Response
     {
+        return $this->version->handleRequest(...$this->_{{#lambda.camelcase}}{{vendorExtensions.x-name}}Request{{/lambda.camelcase}}({{>operationArgs}}));
+    }
+
+    /**
+     * Build the arguments for Version::handleRequest() and Version::handleRequestAsync()
+     *
+     * @return array The HTTP method, uri, params, data, headers and operation name
+     */
+    private function _{{#lambda.camelcase}}{{vendorExtensions.x-name}}Request{{/lambda.camelcase}}({{>operationParams}}): array
+    {
         {{#isApiV1}}{{#vendorExtensions.listOperation}}
         $uri = '{{{apiListPath}}}';
         {{/vendorExtensions.listOperation}}{{/isApiV1}}
@@ -181,7 +191,7 @@
         $data = ${{#lambda.camelcase}}{{baseName}}{{/lambda.camelcase}} ? ${{#lambda.camelcase}}{{baseName}}{{/lambda.camelcase}}->toArray() : [];
         {{/required}}
     {{/bodyParams.0}}
-        return $this->version->handleRequest('{{httpMethod}}', {{#isApiV1}}{{#vendorExtensions.listOperation}}$uri{{/vendorExtensions.listOperation}}{{^vendorExtensions.listOperation}}$this->uri{{/vendorExtensions.listOperation}}{{/isApiV1}}{{^isApiV1}}$this->uri{{/isApiV1}}{{#queryParams.0}}, $params{{/queryParams.0}}{{^queryParams}}, []{{/queryParams}}{{#formParams.0}}, $data{{/formParams.0}}{{^formParams}}{{#bodyParams.0}}, $data{{/bodyParams.0}}{{^bodyParams}}, []{{/bodyParams}}{{/formParams}}, $headers, "{{#lambda.camelcase}}{{vendorExtensions.x-name}}{{/lambda.camelcase}}");
+        return ['{{httpMethod}}', {{#isApiV1}}{{#vendorExtensions.listOperation}}$uri{{/vendorExtensions.listOperation}}{{^vendorExtensions.listOperation}}$this->uri{{/vendorExtensions.listOperation}}{{/isApiV1}}{{^isApiV1}}$this->uri{{/isApiV1}}{{#queryParams.0}}, $params{{/queryParams.0}}{{^queryParams}}, []{{/queryParams}}{{#formParams.0}}, $data{{/formParams.0}}{{^formParams}}{{#bodyParams.0}}, $data{{/bodyParams.0}}{{^bodyParams}}, []{{/bodyParams}}{{/formParams}}, $headers, "{{#lambda.camelcase}}{{vendorExtensions.x-name}}{{/lambda.camelcase}}"];
     }
 
     /**
@@ -315,5 +325,52 @@
             {{^vendorExtensions.x-is-delete-operation}}$resource{{/vendorExtensions.x-is-delete-operation}}{{#vendorExtensions.x-is-delete-operation}}{{#isApiV1}}{{#returnBaseType}}$resource{{/returnBaseType}}{{^returnBaseType}}null{{/returnBaseType}}{{/isApiV1}}{{^isApiV1}}null{{/isApiV1}}{{/vendorExtensions.x-is-delete-operation}},
             $response->getStatusCode(),
             $response->getHeaders()
+        );
+    }
+
+    /**
+     * {{vendorExtensions.x-name}} the {{^isApiV1}}{{apiName}}{{/isApiV1}}{{#isApiV1}}{{returnBaseType}}{{/isApiV1}}Instance asynchronously
+     *
+     {{#isApiV1}}
+     {{#vendorExtensions.listOperation}}
+     {{#pathParams}}
+     * @param {{{dataType}}} ${{#lambda.camelcase}}{{baseName}}{{/lambda.camelcase}}{{#description}} {{{description}}}{{/description}}
+     {{/pathParams}}
+     {{/vendorExtensions.listOperation}}
+     {{/isApiV1}}
+     {{#requiredParams}}
+     {{^isPathParam}}
+     * @param {{{dataType}}} ${{#lambda.camelcase}}{{baseName}}{{/lambda.camelcase}}{{#description}} {{{description}}}{{/description}}
+     {{/isPathParam}}
+     {{/requiredParams}}
+     {{#vendorExtensions.hasOptionalBodyParams}}
+     {{#optionalParams}}
+     {{#isBodyParam}}
+     * @param ?{{{dataType}}} ${{#lambda.camelcase}}{{baseName}}{{/lambda.camelcase}}{{#description}} {{{description}}}{{/description}}
+     {{/isBodyParam}}
+     {{/optionalParams}}
+     {{/vendorExtensions.hasOptionalBodyParams}}
+     {{#vendorExtensions.hasOptionalQueryParams}}
+     * @param array|Options $options Optional Arguments
+     {{/vendorExtensions.hasOptionalQueryParams}}
+     {{^vendorExtensions.hasOptionalQueryParams}}
+     {{#vendorExtensions.hasOptionalFormParams}}
+     * @param array|Options $options Optional Arguments
+     {{/vendorExtensions.hasOptionalFormParams}}
+     {{^vendorExtensions.hasOptionalFormParams}}
+     {{#vendorExtensions.hasOptionalHeaderParams}}
+     * @param array|Options $options Optional Arguments
+     {{/vendorExtensions.hasOptionalHeaderParams}}
+     {{/vendorExtensions.hasOptionalFormParams}}
+     {{/vendorExtensions.hasOptionalQueryParams}}
+     * @return PromiseInterface Resolves to {{>operationReturnType}}, rejects with TwilioException
+     * @throws TwilioException When the HTTP client does not support asynchronous requests
+     */
+    public function {{#lambda.camelcase}}{{vendorExtensions.x-name}}Async{{/lambda.camelcase}}({{>operationParams}}): PromiseInterface
+    {
+        return $this->version->handleRequestAsync(...$this->_{{#lambda.camelcase}}{{vendorExtensions.x-name}}Request{{/lambda.camelcase}}({{>operationArgs}}))->then(
+            function (Response $response){{#isApiV1}}{{#vendorExtensions.listOperation}}{{#pathParams.0}} use ({{#pathParams}}${{#lambda.camelcase}}{{baseName}}{{/lambda.camelcase}}{{^-last}}, {{/-last}}{{/pathParams}}){{/pathParams.0}}{{/vendorExtensions.listOperation}}{{/isApiV1}}: {{>operationReturnType}} {
+                return {{^vendorExtensions.x-is-delete-operation}}{{>operationResult}}{{/vendorExtensions.x-is-delete-operation}}{{#vendorExtensions.x-is-delete-operation}}{{#isApiV1}}{{#returnBaseType}}{{>operationResult}}{{/returnBaseType}}{{^returnBaseType}}true{{/returnBaseType}}{{/isApiV1}}{{^isApiV1}}true{{/isApiV1}}{{/vendorExtensions.x-is-delete-operation}};
+            }
         );
     }

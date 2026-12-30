@@ -76,6 +76,8 @@ class {{classname}}Instance extends InstanceResource
         return $this->proxy()->{{#lambda.camelcase}}{{vendorExtensions.x-name}}{{/lambda.camelcase}}({{>methodArgs}});
     }
 
+{{>methodAsync}}
+
 {{/vendorExtensions.instanceOperation}}
 {{/apiOperations}}
 {{#metaProperties.contextImportProperties}}

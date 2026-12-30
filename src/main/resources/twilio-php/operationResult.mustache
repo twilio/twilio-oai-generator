@@ -1,0 +1,7 @@
+new {{>operationReturnType}}(
+                    $this->version,
+                    $response->getContent(){{#isApiV1}}{{#vendorExtensions.listOperation}}{{#pathParams}},
+                    ${{#lambda.camelcase}}{{baseName}}{{/lambda.camelcase}}{{/pathParams}}{{/vendorExtensions.listOperation}}{{^vendorExtensions.listOperation}}{{#pathParams}},
+                    $this->solution['{{#lambda.camelcase}}{{baseName}}{{/lambda.camelcase}}']{{/pathParams}}{{/vendorExtensions.listOperation}}{{/isApiV1}}{{^isApiV1}}{{#pathParams}},
+                    $this->solution['{{#lambda.camelcase}}{{baseName}}{{/lambda.camelcase}}']{{/pathParams}}{{/isApiV1}}
+                )
