@@ -110,6 +110,15 @@ Update `<path to>` and execute the following from the root of this repo:
 * To generate the entire suite, run `make install && python3 scripts/build_twilio_library.py <path to>/twilio-oai/spec/yaml <path to>/twilio-go`
 * To generate the provider for a single domain such as studio, run `make install && python3 scripts/build_twilio_library.py <path to>/twilio-oai/spec/yaml/twilio_studio_v2.yaml <path to>/twilio-go`
 
+## Asynchronous methods in twilio-php
+
+The PHP templates generate an asynchronous variant next to every `create`, `fetch`, `update`, `patch` and `delete` method, for example `createAsync()`. It takes the same parameters and returns a [Guzzle promise](https://github.com/guzzle/promises). The promise resolves to the value the synchronous method returns and rejects with the exception it throws.
+
+* The generated code calls `Version::handleRequestAsync()`, so it needs a version of [twilio-php](https://github.com/twilio/twilio-php) that has this method. The README of twilio-php describes how to use the asynchronous methods.
+* `helperMethod.mustache` generates the methods of lists and contexts, `methodAsync.mustache` those of instances. A private helper such as `_createRequest()` builds the request for both variants, so changes to a request are made in one place.
+* `PhpAsyncMethodsTest` checks that both variants take the same parameters and return the same value.
+* Paging (`read`, `stream`, `page`) and the `WithMetadata` methods have no asynchronous variant.
+
 ## Generating terraform-provider-twilio
 
 ### Setup

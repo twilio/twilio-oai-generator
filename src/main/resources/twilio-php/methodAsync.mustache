@@ -1,0 +1,28 @@
+    /**
+     * {{vendorExtensions.x-name}} the {{^isApiV1}}{{apiName}}{{/isApiV1}}{{#isApiV1}}{{returnBaseType}}{{/isApiV1}}Instance asynchronously
+     *
+     {{#requiredParams}}
+     {{^isPathParam}}
+     * @param {{{dataType}}} ${{#lambda.camelcase}}{{baseName}}{{/lambda.camelcase}}{{#description}} {{{description}}}{{/description}}
+     {{/isPathParam}}
+     {{/requiredParams}}
+     {{#vendorExtensions.hasOptionalQueryParams}}
+     * @param array|Options $options Optional Arguments
+     {{/vendorExtensions.hasOptionalQueryParams}}
+     {{^vendorExtensions.hasOptionalQueryParams}}
+     {{#vendorExtensions.hasOptionalFormParams}}
+     * @param array|Options $options Optional Arguments
+     {{/vendorExtensions.hasOptionalFormParams}}
+     {{^vendorExtensions.hasOptionalFormParams}}
+     {{#vendorExtensions.hasOptionalHeaderParams}}
+     * @param array|Options $options Optional Arguments
+     {{/vendorExtensions.hasOptionalHeaderParams}}
+     {{/vendorExtensions.hasOptionalFormParams}}
+     {{/vendorExtensions.hasOptionalQueryParams}}
+     * @return PromiseInterface Resolves to {{>operationReturnType}}, rejects with TwilioException
+     * @throws TwilioException When the HTTP client does not support asynchronous requests
+     */
+    public function {{#lambda.camelcase}}{{vendorExtensions.x-name}}Async{{/lambda.camelcase}}({{>methodParams}}): PromiseInterface
+    {
+        return $this->proxy()->{{#lambda.camelcase}}{{vendorExtensions.x-name}}Async{{/lambda.camelcase}}({{>methodArgs}});
+    }

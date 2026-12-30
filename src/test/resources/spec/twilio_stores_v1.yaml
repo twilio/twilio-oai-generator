@@ -1,0 +1,63 @@
+openapi: 3.0.1
+info:
+  title: Twilio - Stores
+  version: 1.0.0
+  x-twilio:
+    apiStandards: v1.0
+servers:
+  - url: https://stores.twilio.com
+paths:
+  /v1/Stores/{storeId}/Regions/{regionId}/Bulk:
+    servers:
+      - url: https://stores.twilio.com
+    x-twilio:
+      pathType: list
+    put:
+      operationId: UpdateBulk
+      parameters:
+        - {name: Idempotency-Key, in: header, required: true, schema: {type: string}}
+        - {name: storeId, in: path, required: true, schema: {type: string}}
+        - {name: regionId, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/StoreInput'}}}
+      responses:
+        '202': {description: ok, content: {application/json: {schema: {$ref: '#/components/schemas/StoreOperation'}}}}
+  /v1/Stores/{storeId}:
+    servers:
+      - url: https://stores.twilio.com
+    x-twilio:
+      pathType: instance
+    get:
+      operationId: FetchStore
+      parameters:
+        - {name: storeId, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: ok, content: {application/json: {schema: {$ref: '#/components/schemas/Store'}}}}
+    patch:
+      operationId: PatchStore
+      parameters:
+        - {name: storeId, in: path, required: true, schema: {type: string}}
+        - {name: If-Match, in: header, required: false, schema: {type: string}}
+      requestBody:
+        required: false
+        content: {application/json: {schema: {$ref: '#/components/schemas/StoreInput'}}}
+      responses:
+        '202': {description: ok, content: {application/json: {schema: {$ref: '#/components/schemas/StoreOperation'}}}}
+    delete:
+      operationId: DeleteStore
+      parameters:
+        - {name: storeId, in: path, required: true, schema: {type: string}}
+      responses:
+        '202': {description: ok, content: {application/json: {schema: {$ref: '#/components/schemas/StoreOperation'}}}}
+components:
+  schemas:
+    Store:
+      type: object
+      properties: {id: {type: string}, displayName: {type: string}}
+    StoreInput:
+      type: object
+      properties: {displayName: {type: string}}
+    StoreOperation:
+      type: object
+      properties: {status: {type: string}, statusUrl: {type: string}}

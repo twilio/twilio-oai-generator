@@ -16,6 +16,7 @@
 
 namespace Twilio\Rest\FlexApi\V1\Credential;
 
+use GuzzleHttp\Promise\PromiseInterface;
 use Twilio\Exceptions\TwilioException;
 use Twilio\ListResource;
 use Twilio\Options;
@@ -54,6 +55,16 @@ class NewCredentialsList extends ListResource
      * @throws TwilioException When an HTTP error occurs.
      */
     private function _create(string $testString, array $options = []): Response
+    {
+        return $this->version->handleRequest(...$this->_createRequest( $testString, $options));
+    }
+
+    /**
+     * Build the arguments for Version::handleRequest() and Version::handleRequestAsync()
+     *
+     * @return array The HTTP method, uri, params, data, headers and operation name
+     */
+    private function _createRequest(string $testString, array $options = []): array
     {
         
         $options = new Values($options);
@@ -96,7 +107,7 @@ class NewCredentialsList extends ListResource
         ]);
 
         $headers = Values::of(['Content-Type' => 'application/x-www-form-urlencoded', 'Accept' => 'application/json' ]);
-        return $this->version->handleRequest('POST', $this->uri, [], $data, $headers, "create");
+        return ['POST', $this->uri, [], $data, $headers, "create"];
     }
 
     /**
@@ -139,6 +150,26 @@ class NewCredentialsList extends ListResource
             $resource,
             $response->getStatusCode(),
             $response->getHeaders()
+        );
+    }
+
+    /**
+     * Create the NewCredentialsInstance asynchronously
+     *
+     * @param string $testString
+     * @param array|Options $options Optional Arguments
+     * @return PromiseInterface Resolves to NewCredentialsInstance, rejects with TwilioException
+     * @throws TwilioException When the HTTP client does not support asynchronous requests
+     */
+    public function createAsync(string $testString, array $options = []): PromiseInterface
+    {
+        return $this->version->handleRequestAsync(...$this->_createRequest( $testString, $options))->then(
+            function (Response $response): NewCredentialsInstance {
+                return new NewCredentialsInstance(
+                    $this->version,
+                    $response->getContent()
+                );
+            }
         );
     }
 
